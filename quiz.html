@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: O Mais Difícil do Mundo</title>
+    <style>
+        /* CSS - Design e Layout */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #0b0e14;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .quiz-card {
+            background-color: #1c222d;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .step { display: none; } /* Esconde as perguntas inicialmente */
+        .step.active { display: block; } /* Mostra apenas a ativa */
+
+        h2 { color: #4caf50; margin-bottom: 20px; font-size: 1.2em; }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-btn {
+            background-color: #2a3447;
+            border: 2px solid #3f4d67;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1em;
+        }
+
+        .option-btn:hover { background-color: #3f4d67; border-color: #4caf50; }
+
+        .progress {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 15px;
+        }
+
+        #result-screen h1 { color: #ffca28; }
+        .score-val { font-size: 2em; display: block; margin: 10px 0; }
+        
+        .restart-btn {
+            background-color: #4caf50;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <div id="quiz-content">
+        <div class="step active" data-question="1">
+            <h2>1. Qual foi o primeiro jogador a vencer 3 Copas do Mundo, mas sem jogar a final em duas delas?</h2>
+            <div class="options-container">
+                <button class="option-btn" onclick="nextStep(0)">Pelé</button>
+                <button class="option-btn" onclick="nextStep(1)">Garrincha</button>
+                <button class="option-btn" onclick="nextStep(0)">Zagallo</button>
+                <button class="option-btn" onclick="nextStep(0)">Nílton Santos</button>
+            </div>
+            <div class="progress">Pergunta 1 de 7</div>
+        </div>
+
+        <div class="step" data-question="2">
+            <h2>2. Qual seleção detém o recorde de maior invencibilidade da história (37 jogos)?</h2>
+            <div class="options-container">
+                <button class="option-btn" onclick="nextStep(0)">Brasil (1993-96)</button>
+                <button class="option-btn" onclick="nextStep(0)">Espanha (2007-09)</button>
+                <button class="option-btn" onclick="nextStep(1)">Itália (2018-21)</button>
+                <button class="option-btn" onclick="nextStep(0)">Argentina (2019-22)</button>
+            </div>
+            <div class="progress">Pergunta 2 de 7</div>
+        </div>
+
+        <div class="step" data-question="3">
+            <h2>3. Quem marcou o gol da vitória da Grécia na final da Euro 2004?</h2>
+            <div class="options-container">
+                <button class="option-btn" onclick="nextStep(0)">Karagounis</button>
+                <button class="option-btn" onclick="nextStep(1)">Angelos Charisteas</button>
+                <button class="option-btn" onclick="nextStep(0)">Theodoros Zagorakis</button>
+                <button class="option-btn" onclick="nextStep(0)">Traianos Dellas</button>
+            </div>
+            <div class="progress">Pergunta 3 de 7</div>
+        </div>
+
+        <div class="step" data-question="4">
+            <h2>4. Qual destes países NUNCA se classificou para uma Copa do Mundo?</h2>
+            <div class="options-container">
+                <button class="option-btn" onclick="nextStep(0)">Haiti</button>
+                <button class="option-btn" onclick="nextStep(0)">Iraque</button>
+                <button class="option-btn" onclick="nextStep(1)">Finlândia</button>
+                <button class="option-btn" onclick="nextStep(0)">Zaire (RD Congo)</button>
+            </div>
+            <div class="progress">Pergunta 4 de 7</div>
+        </div>
+
+        <div class="step" data-question="5">
+            <h2>5. Qual foi o único goleiro a vencer a Bola de Ouro (Ballon d'Or)?</h2>
+            <div class="options-container">
+                <button class="option-btn" onclick="nextStep(0)">Oliver Kahn</button>
+                <button class="option-btn" onclick="nextStep(0)">Gianluigi Buffon</button>
+                <button class="option-btn" onclick="nextStep(1)">Lev Yashin</button>
+                <button class="option-btn" onclick="nextStep(0)">Dino Zoff</button>
+            </div>
+            <div class="progress">Pergunta 5 de 7</div>
+        </div>
+
+        <div class="step" data-question="6">
+            <h2>6. Em qual edição de Copa do Mundo a Índia se classificou, mas desistiu porque a FIFA proibiu jogar descalço?</h2>
+            <div class="options-container">
+                <button class="option-btn" onclick="nextStep(0)">1938</button>
+                <button class="option-btn" onclick="nextStep(1)">1950</button>
+                <button class="option-btn" onclick="nextStep(0)">1954</button>
+                <button class="option-btn" onclick="nextStep(0)">1934</button>
+            </div>
+            <div class="progress">Pergunta 6 de 7</div>
+        </div>
+
+        <div class="step" data-question="7">
+            <h2>7. Quem é o maior artilheiro da história das seleções nacionais (masculino)?</h2>
+            <div class="options-container">
+                <button class="option-btn" onclick="nextStep(0)">Lionel Messi</button>
+                <button class="option-btn" onclick="nextStep(0)">Ali Daei</button>
+                <button class="option-btn" onclick="nextStep(0)">Pele</button>
+                <button class="option-btn" onclick="nextStep(1)">Cristiano Ronaldo</button>
+            </div>
+            <div class="progress">Pergunta 7 de 7</div>
+        </div>
+
+        <div id="result-screen" class="step">
+            <h1>Fim de Jogo!</h1>
+            <p>Seu placar final foi:</p>
+            <span class="score-val" id="score-text">0 / 7</span>
+            <p id="feedback"></p>
+            <button class="restart-btn" onclick="location.reload()">Tentar Novamente</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* JAVASCRIPT - Lógica de Transição */
+    let currentStep = 0;
+    let score = 0;
+    const steps = document.querySelectorAll('.step');
+
+    function nextStep(isCorrect) {
+        // Incrementa score se o valor passado for 1 (correto)
+        if (isCorrect === 1) {
+            score++;
+        }
+
+        // Esconde tela atual
+        steps[currentStep].classList.remove('active');
+        
+        // Avança para o próximo índice
+        currentStep++;
+
+        // Verifica se chegamos ao fim
+        if (currentStep < steps.length) {
+            steps[currentStep].classList.add('active');
+            
+            // Se for a última tela (Resultado)
+            if (steps[currentStep].id === 'result-screen') {
+                showFinalResult();
+            }
+        }
+    }
+
+    function showFinalResult() {
+        document.getElementById('score-text').innerText = `${score} / 7`;
+        const feedback = document.getElementById('feedback');
+        
+        if (score === 7) feedback.innerText = "Nível Divindade: Você sabe tudo!";
+        else if (score >= 4) feedback.innerText = "Nível Profissional: Mandou muito bem!";
+        else feedback.innerText = "Nível Amador: Precisa estudar mais a história do futebol.";
+    }
+</script>
+
+</body>
+</html>
